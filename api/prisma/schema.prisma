@@ -19,6 +19,7 @@ model User {
   passwordHash String
   role         Role     @default(PATRON)
   createdAt    DateTime @default(now())
+  reviews      Review[]
 }
 
 model Genre {
@@ -40,6 +41,20 @@ model Book {
   genreId         Int
   genre           Genre    @relation(fields: [genreId], references: [id])
   createdAt       DateTime @default(now())
+  reviews         Review[]
 
   @@index([genreId])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  bookId    Int
+  userId    Int
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  book      Book     @relation(fields: [bookId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([bookId, userId])
 }

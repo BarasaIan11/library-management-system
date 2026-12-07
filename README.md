@@ -39,3 +39,7 @@ The API listens on port 3000 by default. `api/.env` is ignored by Git; keep data
 - **`Role` is an enum.** PostgreSQL restricts role values to `PATRON` or `LIBRARIAN` at the database level.
 - **`availableCopies` is stored separately from `totalCopies`.** Borrowing can reduce available copies while preserving the library’s total holdings.
 - **ISBN and genre slug are unique.** ISBN identifies a book edition in the catalog, while a unique, stable slug gives each genre an unambiguous identifier for URLs and lookups.
+
+## Prisma and Document Databases
+
+Modeling this system in Prisma makes relations and migrations explicit: foreign keys and unique constraints are enforced by PostgreSQL, whereas a document database might represent related data as nested documents that need separate consistency decisions.
