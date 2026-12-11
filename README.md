@@ -91,7 +91,7 @@ The frontend routes are `/` for the catalog and `/books/:id` for a book’s deta
 
 ## State and Auth (client)
 
-The reading list is a plain array of book snapshots managed by `ReadingListContext`. Its reducer supports adding a book once, removing a book, and clearing the list. In a guest session it is stored in `localStorage` under `readingList:guest`; after login, the user's list is stored under `readingList:user:<id>`. On login, unique guest books merge into the account list and the guest entry is cleared. Logging out switches back to the guest list without removing the account's saved list.
+The reading list is a plain array of book snapshots managed by `ReadingListContext`. Its reducer supports adding a book once, removing a book, clearing or replacing the list, and merging unique books. In a guest session it is stored in `localStorage` under `readingList:guest`; after login, the user's list is stored under `readingList:user:<id>`. On login, unique guest books merge into the account list and the guest entry is cleared. The Navbar shows a short notice when guest books are merged. Logging out switches back to the guest list without removing the account's saved list.
 
 Registration creates a patron account and then logs the new user in. Login and registration store the returned user and access token in local storage; the Axios client sends the token as a Bearer header. On load, the client decodes the token expiry and clears malformed or expired credentials.
 

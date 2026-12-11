@@ -15,14 +15,19 @@ function clearStoredAuth() {
 
 function decodeJwtPayload(token) {
   const parts = token.split('.')
-  if (parts.length !== 3 || !parts[1]) return null
+  if (parts.length !== 3 || parts.some((part) => !/^[A-Za-z0-9_-]+$/.test(part))) return null
 
   try {
-    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/')
-    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
-    const binary = window.atob(padded)
-    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0))
-    const payload = JSON.parse(new TextDecoder().decode(bytes))
+    const decodeSegment = (segment) => {
+      const base64 = segment.replace(/-/g, '+').replace(/_/g, '/')
+      const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
+      const binary = window.atob(padded)
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0))
+      return JSON.parse(new TextDecoder().decode(bytes))
+    }
+    const header = decodeSegment(parts[0])
+    const payload = decodeSegment(parts[1])
+    if (!header || typeof header.alg !== 'string') return null
     if (!payload || typeof payload.exp !== 'number' || !Number.isFinite(payload.exp)) return null
     return payload
   } catch {

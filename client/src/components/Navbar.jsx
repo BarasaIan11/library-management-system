@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useReadingList } from '../context/ReadingListContext.jsx'
@@ -6,8 +6,14 @@ import { useReadingList } from '../context/ReadingListContext.jsx'
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { isAuthenticated, user, logout } = useAuth()
-  const { count } = useReadingList()
+  const { count, mergeNotice, dismissMergeNotice } = useReadingList()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (mergeNotice < 1) return undefined
+    const timer = window.setTimeout(dismissMergeNotice, 7000)
+    return () => window.clearTimeout(timer)
+  }, [mergeNotice, dismissMergeNotice])
 
   const linkClass = ({ isActive }) => `inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
     isActive ? 'bg-emerald-50 text-emerald-950' : 'text-stone-600 hover:bg-stone-100 hover:text-stone-950'
@@ -74,6 +80,16 @@ function Navbar() {
           </nav>
         </div>
       </div>
+      {mergeNotice > 0 && (
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 pb-3 sm:px-8" role="status">
+          <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-950">
+            {mergeNotice} {mergeNotice === 1 ? 'book' : 'books'} from your guest list {mergeNotice === 1 ? 'was' : 'were'} added.
+          </p>
+          <button className="rounded-lg px-2 py-1 text-xs font-semibold text-emerald-900 underline underline-offset-2" type="button" onClick={dismissMergeNotice}>
+            Dismiss
+          </button>
+        </div>
+      )}
     </header>
   )
 }
