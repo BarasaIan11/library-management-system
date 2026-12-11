@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { UsersModule } from './users/users.module.js';
 import { SpacesModule } from './spaces/spaces.module.js';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { SpacesModule } from './spaces/spaces.module.js';
     AuthModule,
     UsersModule,
     SpacesModule,
+    BorrowRequestsModule,
     ThrottlerModule.forRoot([{ name: 'default', limit: 5, ttl: 60000 }]),
   ],
   controllers: [AppController],
