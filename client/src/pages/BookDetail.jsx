@@ -6,38 +6,42 @@ import BookCover from '../components/BookCover.jsx'
 
 function BookDetail() {
   const { id } = useParams()
-  const [book, setBook] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [notFound, setNotFound] = useState(false)
-  const [error, setError] = useState('')
   const [retryCount, setRetryCount] = useState(0)
+  const [resource, setResource] = useState({ id: null, retryCount: 0, status: 'loading' })
 
   useEffect(() => {
     const controller = new AbortController()
-    setLoading(true)
-    setNotFound(false)
-    setError('')
 
     api
       .get(`/books/${id}`, { signal: controller.signal })
       .then((response) => {
-        if (!controller.signal.aborted) setBook(response.data)
+        if (!controller.signal.aborted) {
+          setResource({ id, retryCount, status: 'success', book: response.data })
+        }
       })
       .catch((requestError) => {
         if (controller.signal.aborted || axios.isCancel(requestError)) return
         if (requestError.response?.status === 404) {
-          setNotFound(true)
+          setResource({ id, retryCount, status: 'notFound' })
         } else {
           const message = requestError.response?.data?.message
-          setError(typeof message === 'string' ? message : 'We could not load this book. Please try again.')
+          setResource({
+            id,
+            retryCount,
+            status: 'error',
+            error: typeof message === 'string' ? message : 'We could not load this book. Please try again.',
+          })
         }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false)
       })
 
     return () => controller.abort()
   }, [id, retryCount])
+
+  const isCurrentRequest = resource.id === id && resource.retryCount === retryCount
+  const loading = !isCurrentRequest || resource.status === 'loading'
+  const notFound = isCurrentRequest && resource.status === 'notFound'
+  const error = isCurrentRequest && resource.status === 'error' ? resource.error : ''
+  const book = isCurrentRequest && resource.status === 'success' ? resource.book : null
 
   const backLink = (
     <Link className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-900 transition hover:text-emerald-700" to="/">

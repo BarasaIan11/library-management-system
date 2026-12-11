@@ -1,11 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 function BookCover({ coverUrl, title, className = 'h-full w-full' }) {
-  const [imageFailed, setImageFailed] = useState(false)
-
-  useEffect(() => {
-    setImageFailed(false)
-  }, [coverUrl])
+  const [failedCover, setFailedCover] = useState(null)
+  const imageFailed = failedCover === coverUrl
 
   return (
     <div className={className}>
@@ -15,7 +12,7 @@ function BookCover({ coverUrl, title, className = 'h-full w-full' }) {
           alt={`${title} cover`}
           className="h-full w-full object-cover"
           loading="lazy"
-          onError={() => setImageFailed(true)}
+          onError={() => setFailedCover(coverUrl)}
         />
       ) : (
         <div className="grid h-full w-full place-items-center bg-gradient-to-br from-stone-100 via-[#f1f0e8] to-emerald-100/70">

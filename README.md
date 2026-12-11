@@ -75,6 +75,20 @@ Import [`docs/postman_collection.json`](docs/postman_collection.json) into Postm
 
 `POST /auth/login` allows at most 5 attempts per minute per client. The profile endpoint returns the authenticated user without `passwordHash`.
 
+## Frontend (client)
+
+The React and Vite frontend lives in `client/` and uses the API at `http://localhost:3000` by default.
+
+```sh
+cd client
+npm install
+npm run dev
+```
+
+Set `VITE_API_URL` in `client/.env` if the API runs at another address. That file contains only the public frontend API URL and is safe to commit; use `client/.env.example` as the template.
+
+The frontend routes are `/` for the catalog and `/books/:id` for a book’s details.
+
 ## Schema Decisions
 
 - **Books reference genres through `genreId` (a foreign key).** The genre name and slug have one source of truth. Renaming a genre updates the value seen by every book, book records do not duplicate genre data, and filtering or querying books by genre is straightforward. PostgreSQL enforces referential integrity so a book cannot reference a missing genre.
