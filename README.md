@@ -89,6 +89,24 @@ Set `VITE_API_URL` in `client/.env` if the API runs at another address. That fil
 
 The frontend routes are `/` for the catalog and `/books/:id` for a book’s details.
 
+## State and Auth (client)
+
+The reading list is a plain array of book snapshots managed by `ReadingListContext`. Its reducer supports adding a book once, removing a book, and clearing the list. In a guest session it is stored in `localStorage` under `readingList:guest`; after login, the user's list is stored under `readingList:user:<id>`. On login, unique guest books merge into the account list and the guest entry is cleared. Logging out switches back to the guest list without removing the account's saved list.
+
+Registration creates a patron account and then logs the new user in. Login and registration store the returned user and access token in local storage; the Axios client sends the token as a Bearer header. On load, the client decodes the token expiry and clears malformed or expired credentials.
+
+| Route | Access | Purpose |
+| --- | --- | --- |
+| `/` | Public | Search and browse the catalog |
+| `/books/:id` | Public | View a book |
+| `/login` | Public | Sign in |
+| `/register` | Public | Create an account |
+| `/reading-list` | Public | View saved books |
+| `/spaces/book` | Protected | Prepare a study-space booking request |
+| `/borrow-requests` | Protected | Borrow-request placeholder |
+
+Frontend route protection is a user-experience convenience, not a security boundary. The NestJS `JwtAuthGuard` and role guards enforce access on the server.
+
 ## Schema Decisions
 
 - **Books reference genres through `genreId` (a foreign key).** The genre name and slug have one source of truth. Renaming a genre updates the value seen by every book, book records do not duplicate genre data, and filtering or querying books by genre is straightforward. PostgreSQL enforces referential integrity so a book cannot reference a missing genre.
