@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import axios from 'axios'
 import api from '../api.js'
 import BookCover from '../components/BookCover.jsx'
+import AddToListButton from '../components/AddToListButton.jsx'
 
 function BookDetail() {
   const { id } = useParams()
@@ -128,6 +129,9 @@ function BookDetail() {
                 {available ? 'Ready to find a new home' : 'Currently checked out'}
               </p>
             </div>
+          </div>
+          <div className="mt-4">
+            <AddToListButton book={book} />
           </div>
         </div>
       </article>

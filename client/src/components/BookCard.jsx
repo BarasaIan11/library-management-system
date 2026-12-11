@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import BookCover from './BookCover.jsx'
+import AddToListButton from './AddToListButton.jsx'
 
 function BookCard({ book }) {
   const available = book.availableCopies > 0
@@ -20,20 +21,23 @@ function BookCard({ book }) {
           {book.title}
         </h2>
         <p className="mt-1 truncate text-sm text-stone-500">{book.author}</p>
-        <div className="mt-auto flex items-center gap-2 pt-4 text-xs font-medium">
-          {available ? (
-            <>
-              <span className="size-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
-              <span className="text-stone-600">
-                {book.availableCopies} of {book.totalCopies} available
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="size-1.5 rounded-full bg-stone-400" aria-hidden="true" />
-              <span className="text-stone-500">Unavailable</span>
-            </>
-          )}
+        <div className="mt-auto pt-4">
+          <div className="flex items-center gap-2 text-xs font-medium">
+            {available ? (
+              <>
+                <span className="size-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                <span className="text-stone-600">{book.availableCopies} of {book.totalCopies} available</span>
+              </>
+            ) : (
+              <>
+                <span className="size-1.5 rounded-full bg-stone-400" aria-hidden="true" />
+                <span className="text-stone-500">Unavailable</span>
+              </>
+            )}
+          </div>
+          <div className="mt-3">
+            <AddToListButton book={book} />
+          </div>
         </div>
       </div>
     </Link>
