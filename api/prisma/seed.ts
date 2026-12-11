@@ -1,4 +1,7 @@
+import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
+import { Role } from '@prisma/client';
+import bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
@@ -29,6 +32,12 @@ const books = [
 ];
 
 async function main(): Promise<void> {
+  const librarianEmail = process.env.SEED_LIBRARIAN_EMAIL;
+  const librarianPassword = process.env.SEED_LIBRARIAN_PASSWORD;
+  if (!librarianEmail || !librarianPassword) {
+    throw new Error('SEED_LIBRARIAN_EMAIL and SEED_LIBRARIAN_PASSWORD must be configured');
+  }
+
   const genreIds = new Map<string, number>();
 
   for (const genre of genres) {
@@ -53,6 +62,18 @@ async function main(): Promise<void> {
       create: { ...bookData, genreId, availableCopies: book.totalCopies },
     });
   }
+
+  const passwordHash = await bcrypt.hash(librarianPassword, 10);
+  await prisma.user.upsert({
+    where: { email: librarianEmail },
+    update: { name: 'Library Librarian', passwordHash, role: Role.LIBRARIAN },
+    create: {
+      email: librarianEmail,
+      name: 'Library Librarian',
+      passwordHash,
+      role: Role.LIBRARIAN,
+    },
+  });
 }
 
 main()
