@@ -28,8 +28,10 @@ export class BooksController {
     @Query('search') search?: string,
     @Query('page') page?: string,
     @Query('limit') limit?: string,
+    @Query('sortBy') sortBy?: string,
+    @Query('order') order?: string,
   ) {
-    return this.booksService.findAll(genreId, search, page, limit);
+    return this.booksService.findAll(genreId, search, page, limit, sortBy, order);
   }
 
   @Get(':id')

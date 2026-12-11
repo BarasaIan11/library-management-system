@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import axios from 'axios'
 import api from '../api.js'
 import BookCard from './BookCard.jsx'
+import BookCardSkeleton from './BookCardSkeleton.jsx'
 
 const EMPTY_META = { total: 0, page: 1, limit: 12, totalPages: 0 }
 
@@ -12,17 +13,17 @@ function errorMessage(error) {
   return 'We could not load the catalog. Check your connection and try again.'
 }
 
-function BookGrid({ genreId, search }) {
+function BookGrid({ genreId, search, sortBy = 'id', order = 'asc' }) {
   const [books, setBooks] = useState([])
   const [meta, setMeta] = useState(EMPTY_META)
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [retryCount, setRetryCount] = useState(0)
-  const previousFilters = useRef(JSON.stringify([genreId, search.trim()]))
+  const previousFilters = useRef(JSON.stringify([genreId, search.trim(), sortBy, order]))
 
   useEffect(() => {
-    const filterKey = JSON.stringify([genreId, search.trim()])
+    const filterKey = JSON.stringify([genreId, search.trim(), sortBy, order])
     const filtersChanged = previousFilters.current !== filterKey
     previousFilters.current = filterKey
     if (filtersChanged && page !== 1) {
@@ -31,7 +32,7 @@ function BookGrid({ genreId, search }) {
     }
 
     const controller = new AbortController()
-    const params = { page, limit: 12 }
+    const params = { page, limit: 12, sortBy, order }
     if (genreId) params.genreId = genreId
     if (search.trim()) params.search = search.trim()
 
@@ -53,14 +54,16 @@ function BookGrid({ genreId, search }) {
       })
 
     return () => controller.abort()
-  }, [genreId, search, page, retryCount])
+  }, [genreId, search, page, retryCount, sortBy, order])
 
   const hasActiveFilters = Boolean(genreId || search.trim())
 
   if (loading) {
     return (
-      <section aria-live="polite" className="py-16 text-center text-sm font-medium text-stone-500">
-        Loading books...
+      <section aria-label="Loading books" aria-live="polite">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: 8 }, (_, index) => <BookCardSkeleton key={`book-skeleton-${index}`} />)}
+        </div>
       </section>
     )
   }

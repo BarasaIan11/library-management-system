@@ -57,7 +57,7 @@ After seeding, send `POST /auth/login` with the `SEED_LIBRARIAN_EMAIL` and `SEED
 | PATCH | `/books/:id` | Librarian |
 | DELETE | `/books/:id` | Librarian |
 
-`GET /books` accepts `genreId`, `search`, `page`, and `limit`. A paginated response has this shape:
+`GET /books` accepts `genreId`, `search`, `page`, `limit`, `sortBy` (`title` or `author`), and `order` (`asc` or `desc`). A paginated response has this shape:
 
 ```json
 {

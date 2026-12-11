@@ -6,6 +6,8 @@ import SearchBar from '../components/SearchBar.jsx'
 function HomePage() {
   const [search, setSearch] = useState('')
   const [genreId, setGenreId] = useState('')
+  const [sortValue, setSortValue] = useState('title:asc')
+  const [sortBy, order] = sortValue.split(':')
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8">
@@ -52,7 +54,7 @@ function HomePage() {
           <p className="text-sm text-stone-500">A book for every curious mind.</p>
         </div>
 
-        <div className="mb-7 grid gap-4 rounded-2xl border border-stone-200/80 bg-white/65 p-4 sm:grid-cols-[minmax(0,1fr)_224px] sm:items-end sm:gap-5 sm:p-5">
+        <div className="mb-7 grid gap-4 rounded-2xl border border-stone-200/80 bg-white/65 p-4 sm:grid-cols-[minmax(0,1fr)_180px_160px] sm:items-end sm:gap-4 sm:p-5">
           <div>
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500">
               Search the shelves
@@ -60,9 +62,30 @@ function HomePage() {
             <SearchBar onSearch={setSearch} />
           </div>
           <GenreFilter value={genreId} onChange={setGenreId} />
+          <div className="min-w-0">
+            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500" htmlFor="sort-books">
+              Sort by
+            </label>
+            <div className="relative">
+              <select
+                id="sort-books"
+                className="h-12 w-full appearance-none rounded-xl border border-stone-200 bg-white py-2 pl-4 pr-10 text-sm font-medium text-stone-700 shadow-sm shadow-stone-900/[0.02] outline-none transition focus:border-emerald-700 focus:ring-4 focus:ring-emerald-900/5"
+                value={sortValue}
+                onChange={(event) => setSortValue(event.target.value)}
+              >
+                <option value="title:asc">Title A-Z</option>
+                <option value="title:desc">Title Z-A</option>
+                <option value="author:asc">Author A-Z</option>
+                <option value="author:desc">Author Z-A</option>
+              </select>
+              <svg className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-stone-400" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m5.5 7.5 4.5 4.5 4.5-4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </div>
         </div>
 
-        <BookGrid genreId={genreId} search={search} />
+        <BookGrid genreId={genreId} search={search} sortBy={sortBy} order={order} />
       </section>
     </main>
   )

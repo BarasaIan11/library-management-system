@@ -116,14 +116,16 @@
           "request": {
             "method": "GET",
             "url": {
-              "raw": "{{baseUrl}}/books?genreId={{genreId}}&search=clean&page=1&limit=10",
+              "raw": "{{baseUrl}}/books?genreId={{genreId}}&search=clean&page=1&limit=10&sortBy=title&order=asc",
               "host": ["{{baseUrl}}"],
               "path": ["books"],
               "query": [
                 { "key": "genreId", "value": "{{genreId}}" },
                 { "key": "search", "value": "clean" },
                 { "key": "page", "value": "1" },
-                { "key": "limit", "value": "10" }
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "title" },
+                { "key": "order", "value": "asc" }
               ]
             }
           },

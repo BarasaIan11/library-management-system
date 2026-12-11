@@ -41,6 +41,8 @@ export class BooksService {
     search?: string,
     pageValue?: string,
     limitValue?: string,
+    sortBy?: string,
+    order?: string,
   ) {
     const where: Prisma.BookWhereInput = {};
     if (genreId !== undefined && genreId !== '') {
@@ -60,13 +62,16 @@ export class BooksService {
     const page = paginationValue(pageValue, 1, 1, Number.MAX_SAFE_INTEGER);
     const limit = paginationValue(limitValue, 10, 1, 100);
     const skip = (page - 1) * limit;
+    const sortField = sortBy === 'title' || sortBy === 'author' ? sortBy : 'id';
+    const sortDirection: Prisma.SortOrder = order === 'desc' ? 'desc' : 'asc';
+    const orderBy: Prisma.BookOrderByWithRelationInput = { [sortField]: sortDirection };
 
     const [data, total] = await this.prisma.$transaction([
       this.prisma.book.findMany({
         where,
         skip,
         take: limit,
-        orderBy: { id: 'asc' },
+        orderBy,
         include: { genre: true },
       }),
       this.prisma.book.count({ where }),
