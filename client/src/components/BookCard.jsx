@@ -1,13 +1,7 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import BookCover from './BookCover.jsx'
 
 function BookCard({ book }) {
-  const [imageFailed, setImageFailed] = useState(false)
-
-  useEffect(() => {
-    setImageFailed(false)
-  }, [book.coverUrl])
-
   const available = book.availableCopies > 0
 
   return (
@@ -16,21 +10,7 @@ function BookCard({ book }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-2.5 shadow-sm shadow-stone-900/[0.025] transition duration-200 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-lg hover:shadow-stone-900/[0.07] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
     >
       <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-stone-100">
-        {book.coverUrl && !imageFailed ? (
-          <img
-            src={book.coverUrl}
-            alt={`${book.title} cover`}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.025]"
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-          />
-        ) : (
-          <div className="grid h-full w-full place-items-center bg-gradient-to-br from-stone-100 via-[#f1f0e8] to-emerald-100/70">
-            <span className="font-serif text-6xl font-medium text-emerald-950/35" aria-hidden="true">
-              {book.title?.trim().charAt(0).toUpperCase() || 'B'}
-            </span>
-          </div>
-        )}
+        <BookCover coverUrl={book.coverUrl} title={book.title} />
         <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-950 shadow-sm backdrop-blur">
           {book.genre.name}
         </span>
