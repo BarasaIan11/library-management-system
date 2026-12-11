@@ -12,7 +12,10 @@
     { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
     { "key": "token", "value": "", "type": "string" },
     { "key": "genreId", "value": "1", "type": "string" },
-    { "key": "bookId", "value": "1", "type": "string" }
+    { "key": "bookId", "value": "1", "type": "string" },
+    { "key": "spaceId", "value": "1", "type": "string" },
+    { "key": "borrowRequestId", "value": "1", "type": "string" },
+    { "key": "bookingId", "value": "1", "type": "string" }
   ],
   "item": [
     {
@@ -181,6 +184,34 @@
           },
           "response": []
         }
+      ]
+    },
+    {
+      "name": "Spaces",
+      "item": [
+        { "name": "List", "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/spaces", "host": ["{{baseUrl}}"], "path": ["spaces"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Borrow Requests",
+      "item": [
+        { "name": "Create from book IDs", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"bookIds\": [1, 2]\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/borrow-requests", "host": ["{{baseUrl}}"], "path": ["borrow-requests"] } }, "response": [] },
+        { "name": "My requests", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "GET", "url": { "raw": "{{baseUrl}}/borrow-requests/mine", "host": ["{{baseUrl}}"], "path": ["borrow-requests", "mine"] } }, "response": [] },
+        { "name": "Cancel my requested borrow", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "PATCH", "url": { "raw": "{{baseUrl}}/borrow-requests/{{borrowRequestId}}/cancel", "host": ["{{baseUrl}}"], "path": ["borrow-requests", "{{borrowRequestId}}", "cancel"] } }, "response": [] },
+        { "name": "Admin list (filters and pagination)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "GET", "url": { "raw": "{{baseUrl}}/borrow-requests?status=REQUESTED&page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["borrow-requests"], "query": [{ "key": "status", "value": "REQUESTED" }, { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }, "response": [] },
+        { "name": "Admin get one", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "GET", "url": { "raw": "{{baseUrl}}/borrow-requests/{{borrowRequestId}}", "host": ["{{baseUrl}}"], "path": ["borrow-requests", "{{borrowRequestId}}"] } }, "response": [] },
+        { "name": "Admin approve", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"APPROVED\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/borrow-requests/{{borrowRequestId}}", "host": ["{{baseUrl}}"], "path": ["borrow-requests", "{{borrowRequestId}}"] } }, "response": [] },
+        { "name": "Admin mark borrowed with due date", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"BORROWED\",\n  \"dueDate\": \"2027-01-15T00:00:00.000Z\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/borrow-requests/{{borrowRequestId}}", "host": ["{{baseUrl}}"], "path": ["borrow-requests", "{{borrowRequestId}}"] } }, "response": [] },
+        { "name": "Admin return", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"RETURNED\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/borrow-requests/{{borrowRequestId}}", "host": ["{{baseUrl}}"], "path": ["borrow-requests", "{{borrowRequestId}}"] } }, "response": [] }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        { "name": "Create booking", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"spaceId\": {{spaceId}},\n  \"date\": \"2027-01-20\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\"\n}", "options": { "raw": { "language": "json" } } }, "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] } }, "response": [] },
+        { "name": "My bookings", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "GET", "url": { "raw": "{{baseUrl}}/bookings/mine", "host": ["{{baseUrl}}"], "path": ["bookings", "mine"] } }, "response": [] },
+        { "name": "Admin list (filters and pagination)", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "GET", "url": { "raw": "{{baseUrl}}/bookings?date=2027-01-20&spaceId={{spaceId}}&status=CONFIRMED&page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["bookings"], "query": [{ "key": "date", "value": "2027-01-20" }, { "key": "spaceId", "value": "{{spaceId}}" }, { "key": "status", "value": "CONFIRMED" }, { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }, "response": [] },
+        { "name": "Cancel booking", "request": { "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }, "method": "PATCH", "url": { "raw": "{{baseUrl}}/bookings/{{bookingId}}/cancel", "host": ["{{baseUrl}}"], "path": ["bookings", "{{bookingId}}", "cancel"] } }, "response": [] }
       ]
     }
   ]

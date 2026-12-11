@@ -55,7 +55,33 @@ After seeding, send `POST /auth/login` with the `SEED_LIBRARIAN_EMAIL` and `SEED
 | GET | `/books/:id` | Public |
 | POST | `/books` | Librarian |
 | PATCH | `/books/:id` | Librarian |
-| DELETE | `/books/:id` | Librarian |
+| DELETE | `/books/:id` | Librarian; blocked when borrow history exists |
+| GET | `/spaces` | Public |
+| POST | `/borrow-requests` | Authenticated patron; `bookIds` array, up to 10 books |
+| GET | `/borrow-requests/mine` | Authenticated patron |
+| PATCH | `/borrow-requests/:id/cancel` | Owner; only while `REQUESTED` |
+| GET | `/borrow-requests` | Librarian; optional `status`, `userId`, `page`, `limit` |
+| GET | `/borrow-requests/:id` | Librarian |
+| PATCH | `/borrow-requests/:id` | Librarian; status transition |
+| POST | `/bookings` | Authenticated patron |
+| GET | `/bookings/mine` | Authenticated patron |
+| GET | `/bookings` | Librarian; optional `date`, `spaceId`, `status`, `page`, `limit` |
+| PATCH | `/bookings/:id/cancel` | Owner or librarian |
+
+Borrow requests follow `REQUESTED → APPROVED → BORROWED → RETURNED`, with
+`REQUESTED → CANCELLED`, `APPROVED → CANCELLED`, `BORROWED → OVERDUE`, and
+`OVERDUE → RETURNED` as the other allowed transitions. Moving to `BORROWED`
+decreases `availableCopies` in the same transaction; returning the book increases
+it and records the server-calculated fine. Fines are 10 per late day, rounded up
+for any partial day. The librarian may set a future due date when marking a
+request borrowed; otherwise the due date defaults to 14 days from the transition.
+
+Bookings require a future or current calendar date and a start time before the end
+time. A confirmed booking whose interval overlaps the requested interval in the
+same space and date causes HTTP 409. Cancellation changes its status to
+`CANCELLED`, which frees the interval for a later booking. The current overlap
+check is an application-level read followed by create; concurrent requests can
+race unless the database is later given a PostgreSQL exclusion constraint.
 
 `GET /books` accepts `genreId`, `search`, `page`, `limit`, `sortBy` (`title` or `author`), and `order` (`asc` or `desc`). A paginated response has this shape:
 
