@@ -31,6 +31,13 @@ const books = [
   { title: 'Fundamentals of Software Architecture', author: 'Mark Richards and Neal Ford', isbn: '9780134494166', genre: 'technology', totalCopies: 4 },
 ];
 
+const spaces = [
+  { name: 'Room A', seats: 4 },
+  { name: 'Room B', seats: 6 },
+  { name: 'Quiet Pod', seats: 1 },
+  { name: 'Group Hall', seats: 12 },
+];
+
 async function main(): Promise<void> {
   const librarianEmail = process.env.SEED_LIBRARIAN_EMAIL;
   const librarianPassword = process.env.SEED_LIBRARIAN_PASSWORD;
@@ -60,6 +67,14 @@ async function main(): Promise<void> {
       where: { isbn: book.isbn },
       update: { ...bookData, genreId },
       create: { ...bookData, genreId, availableCopies: book.totalCopies },
+    });
+  }
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: { seats: space.seats },
+      create: space,
     });
   }
 
