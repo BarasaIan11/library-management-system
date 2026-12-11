@@ -5,9 +5,18 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { GenresModule } from './genres/genres.module.js';
 import { BooksModule } from './books/books.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { UsersModule } from './users/users.module.js';
 
 @Module({
-  imports: [PrismaModule, GenresModule, BooksModule, AuthModule],
+  imports: [
+    PrismaModule,
+    GenresModule,
+    BooksModule,
+    AuthModule,
+    UsersModule,
+    ThrottlerModule.forRoot([{ name: 'default', limit: 5, ttl: 60000 }]),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

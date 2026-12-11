@@ -45,6 +45,7 @@ After seeding, send `POST /auth/login` with the `SEED_LIBRARIAN_EMAIL` and `SEED
 | --- | --- | --- |
 | POST | `/auth/register` | Public; creates a patron account |
 | POST | `/auth/login` | Public |
+| GET | `/users/profile` | Authenticated |
 | GET | `/genres` | Public |
 | GET | `/genres/:id` | Public |
 | POST | `/genres` | Librarian |
@@ -71,6 +72,8 @@ After seeding, send `POST /auth/login` with the `SEED_LIBRARIAN_EMAIL` and `SEED
 ```
 
 Import [`docs/postman_collection.json`](docs/postman_collection.json) into Postman for example requests to each endpoint.
+
+`POST /auth/login` allows at most 5 attempts per minute per client. The profile endpoint returns the authenticated user without `passwordHash`.
 
 ## Schema Decisions
 
