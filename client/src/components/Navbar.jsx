@@ -61,6 +61,7 @@ function Navbar() {
               {count > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-emerald-900 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">{count}</span>}
             </NavLink>
             <NavLink className={linkClass} to="/spaces/book" onClick={() => setMenuOpen(false)}>Book a Space</NavLink>
+            {isAuthenticated && <NavLink className={linkClass} to="/borrow-requests" onClick={() => setMenuOpen(false)}>Borrow Requests</NavLink>}
             <span className="my-2 border-t border-stone-200 md:mx-2 md:my-0 md:h-6 md:border-l md:border-t-0" aria-hidden="true" />
             {isAuthenticated ? (
               <div className="flex flex-col gap-2 pt-1 md:flex-row md:items-center md:gap-3 md:pt-0">
