@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext.jsx'
 import { ReadingListProvider } from './context/ReadingListContext.jsx'
 import Navbar from './components/Navbar.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import AdminRoute from './components/AdminRoute.jsx'
 import BookDetail from './pages/BookDetail.jsx'
 import BorrowRequestsPage from './pages/BorrowRequestsPage.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -10,6 +11,8 @@ import LoginPage from './pages/LoginPage.jsx'
 import ReadingListPage from './pages/ReadingListPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx'
+import AdminBorrowRequestsPage from './pages/admin/AdminBorrowRequestsPage.jsx'
+import AdminBookingsPage from './pages/admin/AdminBookingsPage.jsx'
 
 function NotFound() {
   return (
@@ -37,6 +40,8 @@ function App() {
             <Route path="/reading-list" element={<ReadingListPage />} />
             <Route path="/spaces/book" element={<ProtectedRoute><SpaceBookingPage /></ProtectedRoute>} />
             <Route path="/borrow-requests" element={<ProtectedRoute><BorrowRequestsPage /></ProtectedRoute>} />
+            <Route path="/admin/borrow-requests" element={<AdminRoute><AdminBorrowRequestsPage /></AdminRoute>} />
+            <Route path="/admin/bookings" element={<AdminRoute><AdminBookingsPage /></AdminRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

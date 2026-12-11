@@ -130,6 +130,8 @@ Registration creates a patron account and then logs the new user in. Login and r
 | `/reading-list` | Public | View saved books |
 | `/spaces/book` | Protected | Book and manage study-space bookings |
 | `/borrow-requests` | Protected | Submit and track book borrowing requests |
+| `/admin/borrow-requests` | Librarian | Review requests and update borrow status |
+| `/admin/bookings` | Librarian | Filter and cancel study-space bookings |
 
 Frontend route protection is a user-experience convenience, not a security boundary. The NestJS `JwtAuthGuard` and role guards enforce access on the server.
 
