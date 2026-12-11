@@ -15,7 +15,7 @@ function rethrowBookError(error: unknown): never {
       throw new ConflictException('A book with this ISBN already exists');
     }
     if (error.code === 'P2003') {
-      throw new ConflictException('This book is referenced by another record');
+      throw new ConflictException('Cannot delete a book that has borrow history');
     }
     if (error.code === 'P2025') {
       throw new NotFoundException('Book not found');
