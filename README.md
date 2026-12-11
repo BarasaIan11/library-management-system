@@ -11,16 +11,18 @@ A library management system API built with NestJS, TypeScript, PostgreSQL, and P
    npm install
    ```
 
-2. Copy the environment template and set `DATABASE_URL` to your PostgreSQL connection string:
+2. Copy the environment template and configure `api/.env`:
 
    ```sh
    cp .env.example .env
    ```
 
+   Set `DATABASE_URL` to the hosted PostgreSQL URL. Set `JWT_SECRET` to a long random secret and keep `JWT_EXPIRES_IN` as a duration such as `1d`. Set `SEED_LIBRARIAN_EMAIL` and `SEED_LIBRARIAN_PASSWORD` to the credentials for the seeded librarian. The example values are placeholders only.
+
 3. Create the database schema and seed the starter catalog:
 
    ```sh
-   npx prisma migrate dev --name init
+   npx prisma migrate dev
    npx prisma generate
    npm run db:seed
    ```
@@ -31,7 +33,44 @@ A library management system API built with NestJS, TypeScript, PostgreSQL, and P
    npm run start
    ```
 
-The API listens on port 3000 by default. `api/.env` is ignored by Git; keep database credentials there and never commit them.
+The API listens on port 3000 by default. `api/.env` is ignored by Git; keep database credentials, JWT secrets, and the librarian password there and never commit them.
+
+### Log in as the seeded librarian
+
+After seeding, send `POST /auth/login` with the `SEED_LIBRARIAN_EMAIL` and `SEED_LIBRARIAN_PASSWORD` values from `api/.env`. The response contains an `accessToken`. Send it on librarian-only requests as `Authorization: Bearer <accessToken>`. The Postman collection saves the token automatically after a successful login; replace the sample login password with the local value.
+
+### Endpoints
+
+| Method | Endpoint | Access |
+| --- | --- | --- |
+| POST | `/auth/register` | Public; creates a patron account |
+| POST | `/auth/login` | Public |
+| GET | `/genres` | Public |
+| GET | `/genres/:id` | Public |
+| POST | `/genres` | Librarian |
+| PATCH | `/genres/:id` | Librarian |
+| DELETE | `/genres/:id` | Librarian |
+| GET | `/books` | Public; supports filters and pagination |
+| GET | `/books/:id` | Public |
+| POST | `/books` | Librarian |
+| PATCH | `/books/:id` | Librarian |
+| DELETE | `/books/:id` | Librarian |
+
+`GET /books` accepts `genreId`, `search`, `page`, and `limit`. A paginated response has this shape:
+
+```json
+{
+  "data": [],
+  "meta": {
+    "total": 0,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 0
+  }
+}
+```
+
+Import [`docs/postman_collection.json`](docs/postman_collection.json) into Postman for example requests to each endpoint.
 
 ## Schema Decisions
 
