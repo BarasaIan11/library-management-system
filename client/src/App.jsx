@@ -13,6 +13,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx'
 import AdminBorrowRequestsPage from './pages/admin/AdminBorrowRequestsPage.jsx'
 import AdminBookingsPage from './pages/admin/AdminBookingsPage.jsx'
+import ReservationsPage from './pages/ReservationsPage.jsx'
 
 function NotFound() {
   return (
@@ -40,6 +41,7 @@ function App() {
             <Route path="/reading-list" element={<ReadingListPage />} />
             <Route path="/spaces/book" element={<ProtectedRoute><SpaceBookingPage /></ProtectedRoute>} />
             <Route path="/borrow-requests" element={<ProtectedRoute><BorrowRequestsPage /></ProtectedRoute>} />
+            <Route path="/reservations" element={<ProtectedRoute><ReservationsPage /></ProtectedRoute>} />
             <Route path="/admin/borrow-requests" element={<AdminRoute><AdminBorrowRequestsPage /></AdminRoute>} />
             <Route path="/admin/bookings" element={<AdminRoute><AdminBookingsPage /></AdminRoute>} />
             <Route path="*" element={<NotFound />} />

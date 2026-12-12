@@ -4,6 +4,7 @@ import axios from 'axios'
 import api from '../api.js'
 import BookCover from '../components/BookCover.jsx'
 import AddToListButton from '../components/AddToListButton.jsx'
+import WaitlistButton from '../components/WaitlistButton.jsx'
 
 function BookDetail() {
   const { id } = useParams()
@@ -132,6 +133,7 @@ function BookDetail() {
           </div>
           <div className="mt-4">
             <AddToListButton book={book} />
+            <WaitlistButton book={book} />
           </div>
         </div>
       </article>

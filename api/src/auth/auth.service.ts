@@ -4,7 +4,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { Prisma, Role } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -32,7 +32,6 @@ export class AuthService {
           email: dto.email,
           name: dto.name,
           passwordHash,
-          role: Role.PATRON,
         },
       });
       const { passwordHash: _passwordHash, ...safeUser } = user;
