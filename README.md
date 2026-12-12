@@ -92,8 +92,8 @@ api/                 NestJS API, Prisma schema, migrations, and seed script
 client/              React and Vite web application
 docs/postman_collection.json
 docs/screenshots/    Screenshot placeholders for project documentation
-DEPLOYMENT.md        Render and Vercel setup
-CONTRIBUTIONS.md     Individual contribution statement
+DEPLOYMENT.md        [Render and Vercel setup](DEPLOYMENT.md)
+CONTRIBUTIONS.md     [Individual contribution statement](CONTRIBUTIONS.md)
 ```
 
 ## Local setup
