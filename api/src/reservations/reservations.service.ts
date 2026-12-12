@@ -87,7 +87,10 @@ export class ReservationsService {
     return this.prisma.$transaction(async (tx) => {
       const reservation = await tx.reservation.findFirst({ where: { id, userId } });
       if (!reservation) throw new NotFoundException('Reservation not found');
-      if (![ReservationStatus.WAITING, ReservationStatus.READY].includes(reservation.status)) {
+      if (
+        reservation.status !== ReservationStatus.WAITING &&
+        reservation.status !== ReservationStatus.READY
+      ) {
         throw new ConflictException('Only waiting or ready reservations can be cancelled');
       }
       const changed = await tx.reservation.updateMany({
