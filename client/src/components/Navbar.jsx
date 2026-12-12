@@ -62,6 +62,7 @@ function Navbar() {
             </NavLink>
             <NavLink className={linkClass} to="/spaces/book" onClick={() => setMenuOpen(false)}>Book a Space</NavLink>
             {isAuthenticated && <NavLink className={linkClass} to="/borrow-requests" onClick={() => setMenuOpen(false)}>Borrow Requests</NavLink>}
+            {isAuthenticated && <NavLink className={linkClass} to="/reservations" onClick={() => setMenuOpen(false)}>Reservations</NavLink>}
             {isLibrarian && <NavLink className={linkClass} to="/admin/borrow-requests" onClick={() => setMenuOpen(false)}>Admin Borrows</NavLink>}
             {isLibrarian && <NavLink className={linkClass} to="/admin/bookings" onClick={() => setMenuOpen(false)}>Admin Bookings</NavLink>}
             <span className="my-2 border-t border-stone-200 md:mx-2 md:my-0 md:h-6 md:border-l md:border-t-0" aria-hidden="true" />
