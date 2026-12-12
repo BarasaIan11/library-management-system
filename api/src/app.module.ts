@@ -10,6 +10,7 @@ import { UsersModule } from './users/users.module.js';
 import { SpacesModule } from './spaces/spaces.module.js';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module.js';
 import { BookingsModule } from './bookings/bookings.module.js';
+import { ReservationsModule } from './reservations/reservations.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { BookingsModule } from './bookings/bookings.module.js';
     SpacesModule,
     BorrowRequestsModule,
     BookingsModule,
+    ReservationsModule,
     ThrottlerModule.forRoot([{ name: 'default', limit: 5, ttl: 60000 }]),
   ],
   controllers: [AppController],
