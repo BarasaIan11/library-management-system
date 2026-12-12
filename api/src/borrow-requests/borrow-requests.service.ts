@@ -4,8 +4,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { BorrowStatus, Prisma } from '@prisma/client';
+import { BorrowStatus, Prisma, ReservationStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { ReservationsService } from '../reservations/reservations.service.js';
 import { CreateBorrowRequestDto } from './dto/create-borrow-request.dto.js';
 import { UpdateBorrowRequestDto } from './dto/update-borrow-request.dto.js';
 import { calculateFine } from './fine-calculator.js';
@@ -31,7 +32,10 @@ function pagination(value: string | undefined, fallback: number, max: number): n
 }
 @Injectable()
 export class BorrowRequestsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly reservations: ReservationsService,
+  ) {}
 
   async create(userId: number, dto: CreateBorrowRequestDto) {
     return this.prisma.$transaction(async (tx) => {
@@ -40,14 +44,26 @@ export class BorrowRequestsService {
       for (const bookId of dto.bookIds) {
         const book = found.get(bookId);
         if (!book) throw new NotFoundException(`Book ${bookId} not found`);
-        if (book.availableCopies < 1) {
-          throw new ConflictException(`No copies available for ${book.title}`);
-        }
         const existing = await tx.borrowRequest.findFirst({
           where: { userId, bookId, status: { in: ACTIVE_STATUSES } },
         });
         if (existing) {
           throw new ConflictException(`An active request already exists for ${book.title}`);
+        }
+        const readyReservation = await tx.reservation.findFirst({
+          where: { userId, bookId, status: ReservationStatus.READY },
+        });
+        const readyCount = await tx.reservation.count({
+          where: { bookId, status: ReservationStatus.READY },
+        });
+        if (!readyReservation && book.availableCopies - readyCount <= 0) {
+          throw new ConflictException(`${book.title} is reserved for people on the waitlist`);
+        }
+        if (readyReservation) {
+          await tx.reservation.update({
+            where: { id: readyReservation.id },
+            data: { status: ReservationStatus.FULFILLED },
+          });
         }
       }
       return Promise.all(
@@ -156,6 +172,7 @@ export class BorrowRequestsService {
         data.returnDate = returnDate;
         data.fineAmount = current.dueDate ? calculateFine(current.dueDate, returnDate) : 0;
         await tx.book.update({ where: { id: current.bookId }, data: { availableCopies: { increment: 1 } } });
+        await this.reservations.promoteNext(tx, current.bookId);
       }
       const changed = await tx.borrowRequest.updateMany({
         where: { id, status: current.status },
