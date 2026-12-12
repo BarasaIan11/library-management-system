@@ -26,6 +26,13 @@ enum BookingStatus {
   CANCELLED
 }
 
+enum ReservationStatus {
+  WAITING
+  READY
+  FULFILLED
+  CANCELLED
+}
+
 model User {
   id             Int             @id @default(autoincrement())
   email          String          @unique
@@ -36,6 +43,7 @@ model User {
   reviews        Review[]
   borrowRequests BorrowRequest[]
   bookings       Booking[]
+  reservations   Reservation[]
 }
 
 model Genre {
@@ -59,6 +67,7 @@ model Book {
   createdAt       DateTime        @default(now())
   reviews         Review[]
   borrowRequests  BorrowRequest[]
+  reservations    Reservation[]
 
   @@index([genreId])
 }
@@ -115,5 +124,19 @@ model Booking {
   space     Space         @relation(fields: [spaceId], references: [id])
 
   @@index([spaceId, date])
+  @@index([userId])
+}
+
+model Reservation {
+  id        Int               @id @default(autoincrement())
+  userId    Int
+  bookId    Int
+  status    ReservationStatus @default(WAITING)
+  createdAt DateTime          @default(now())
+  readyAt   DateTime?
+  user      User              @relation(fields: [userId], references: [id])
+  book      Book              @relation(fields: [bookId], references: [id])
+
+  @@index([bookId, status, createdAt])
   @@index([userId])
 }
